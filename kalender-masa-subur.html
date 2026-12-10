@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalkulator Masa Subur &amp; Tracker Promil — Karya YUKA</title>
+<style>
+  :root{--m:#6b2336;--m2:#4b1524;--rose:#fdf3f5;--gold:#f2b866;--org:#d87245;--ink:#2e2024;--mut:#725a61;--line:#ebd3d9}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#fffafb;color:var(--ink);line-height:1.55}
+  header{background:linear-gradient(135deg,var(--m2),var(--m));color:#fff;padding:18px 16px;text-align:center}
+  header h1{margin:0;font-size:1.28rem;color:var(--gold);font-family:Georgia,serif}
+  header p{margin:4px 0 0;font-size:.86rem;color:#fceef1}
+  .tabs{display:flex;gap:8px;justify-content:center;padding:12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  .tabs button{border:1px solid var(--line);background:var(--rose);color:var(--m);font-weight:700;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:.86rem}
+  .tabs button.on{background:var(--m);color:#fff;border-color:var(--m)}
+  main{max-width:740px;margin:0 auto;padding:16px 14px 48px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #6b23360d}
+  label.lbl{display:block;font-weight:700;font-size:.92rem;color:var(--m2);margin:10px 0 6px}
+  input[type=date],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+  .res-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .res-box{background:var(--rose);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+  .res-box.hi{background:#fff6e8;border-color:var(--gold)}
+  .res-box small{display:block;font-size:.78rem;color:var(--mut)}
+  .res-box b{display:block;font-size:1rem;color:var(--m2);margin-top:4px}
+  .chk{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff;cursor:pointer}
+  .chk input{width:18px;height:18px;accent-color:var(--m)}
+  .chk.done span{text-decoration:line-through;color:var(--mut)}
+  .btn{display:inline-block;background:var(--m);color:#fff;font-weight:700;padding:10px 18px;border-radius:20px;border:0;cursor:pointer;margin-top:10px;font-size:.9rem}
+  .disc{font-size:.78rem;color:var(--mut);background:#faf4f5;border-radius:12px;padding:10px 12px;margin-top:12px}
+  @media(max-width:540px){.res-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kalkulator Masa Subur &amp; Tracker Promil</h1>
+  <p>Bisa langsung dipakai di HP tanpa install aplikasi &bull; Karya YUKA</p>
+</header>
+<div class="tabs">
+  <button class="on" onclick="show('calc',this)">1. Kalkulator Masa Subur</button>
+  <button onclick="show('track',this)">2. Tracker &amp; Catatan Dokter</button>
+</div>
+<main>
+  <section id="calc" class="card">
+    <label class="lbl" for="hpht">Tanggal Hari Pertama Haid Terakhir (HPHT):</label>
+    <input id="hpht" type="date" onchange="hitung()">
+    <label class="lbl" for="siklus">Rata-Rata Panjang Siklus Haid:</label>
+    <select id="siklus" onchange="hitung()"></select>
+
+    <div class="res-grid">
+      <div class="res-box hi">
+        <small>Perkiraan Masa Subur</small>
+        <b id="out-subur">-</b>
+      </div>
+      <div class="res-box hi">
+        <small>Hari Puncak Ovulasi</small>
+        <b id="out-ovulasi">-</b>
+      </div>
+      <div class="res-box">
+        <small>Jadwal Ideal Tespek</small>
+        <b id="out-tespek">-</b>
+      </div>
+      <div class="res-box">
+        <small>Perkiraan Haid Berikutnya</small>
+        <b id="out-next">-</b>
+      </div>
+    </div>
+    <div class="disc">Catatan: Perhitungan ini adalah estimasi edukatif berdasarkan siklus rata-rata dan tidak menggantikan pemeriksaan atau saran dokter spesialis kandungan (Obgyn).</div>
+  </section>
+
+  <section id="track" class="card" style="display:none">
+    <h2 style="margin:0 0 8px;color:var(--m2);font-size:1.1rem;font-family:Georgia,serif">Checklist Harian Promil &amp; Persiapan IVF</h2>
+    <div id="chk-list"></div>
+    <label class="lbl" for="notes">Catatan Siklus / Pertanyaan untuk Dokter:</label>
+    <textarea id="notes" rows="4" placeholder="Contoh: Tgl kontrol berikutnya, hasil USG folikel, dosis vitamin, atau pertanyaan ke dokter..."></textarea>
+    <button class="btn" onclick="saveNotes()">Simpan Catatan di HP</button>
+    <span id="saved-msg" style="margin-left:10px;font-size:.85rem;color:var(--m);font-weight:700"></span>
+  </section>
+</main>
+<script>
+const sel = document.getElementById('siklus');
+for(let d=21; d<=35; d++){
+  const o = document.createElement('option');
+  o.value = d; o.textContent = d + ' hari' + (d===28?' (umum)':'');
+  if(d===28) o.selected = true;
+  sel.appendChild(o);
+}
+const hphtEl = document.getElementById('hpht');
+try{
+  const saved = JSON.parse(localStorage.getItem('yuka_promil_calc')||'{}');
+  if(saved.hpht) hphtEl.value = saved.hpht;
+  if(saved.siklus) sel.value = saved.siklus;
+}catch(e){}
+if(!hphtEl.value){
+  const dt = new Date(); dt.setDate(dt.getDate() - 10);
+  hphtEl.value = dt.toISOString().slice(0,10);
+}
+
+const fmt = d => d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+const addDays = (base, n) => { const d = new Date(base); d.setDate(d.getDate()+n); return d; };
+
+window.hitung = () => {
+  if(!hphtEl.value) return;
+  const base = new Date(hphtEl.value + 'T00:00:00');
+  const len = +sel.value || 28;
+  localStorage.setItem('yuka_promil_calc', JSON.stringify({hpht:hphtEl.value, siklus:len}));
+  const ovuDay = len - 14;
+  const subur1 = addDays(base, ovuDay - 4);
+  const subur2 = addDays(base, ovuDay + 1);
+  const ovu    = addDays(base, ovuDay);
+  const next   = addDays(base, len);
+  document.getElementById('out-subur').textContent   = fmt(subur1) + ' – ' + fmt(subur2);
+  document.getElementById('out-ovulasi').textContent = fmt(ovu);
+  document.getElementById('out-tespek').textContent  = fmt(next);
+  document.getElementById('out-next').textContent    = fmt(next);
+};
+
+const TASKS = [
+  "Minum Asam Folat / Vitamin Promil hari ini",
+  "Minum air putih minimal 2 liter",
+  "Tidur cukup 7–8 jam & kelola stres",
+  "Catat suhu basal / lendir serviks",
+  "Siapkan pertanyaan untuk kontrol dokter / IVF"
+];
+let done = {};
+try{ done = JSON.parse(localStorage.getItem('yuka_promil_chk')||'{}'); }catch(e){}
+function drawChk(){
+  document.getElementById('chk-list').innerHTML = TASKS.map((t,i)=>`
+    <label class="chk ${done[i]?'done':''}">
+      <input type="checkbox" ${done[i]?'checked':''} onchange="tog(${i})">
+      <span>${t}</span>
+    </label>`).join('');
+}
+window.tog = i => { done[i]=!done[i]; localStorage.setItem('yuka_promil_chk',JSON.stringify(done)); drawChk(); };
+
+const notesEl = document.getElementById('notes');
+notesEl.value = localStorage.getItem('yuka_promil_notes') || '';
+window.saveNotes = () => {
+  localStorage.setItem('yuka_promil_notes', notesEl.value);
+  const m = document.getElementById('saved-msg');
+  m.textContent = 'Tersimpan!';
+  setTimeout(()=>m.textContent='', 2000);
+};
+
+window.show = (id, btn) => {
+  document.getElementById('calc').style.display = id==='calc'?'block':'none';
+  document.getElementById('track').style.display = id==='track'?'block':'none';
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+};
+hitung();
+drawChk();
+</script>
+</body>
+</html>
