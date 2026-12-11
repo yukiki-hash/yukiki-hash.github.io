@@ -41,6 +41,11 @@
   .sub-h{margin:16px 0 6px;color:var(--m2);font-size:1.02rem;font-family:Georgia,serif}
   .top-actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
   @media(max-width:580px){.res-grid,.pillar-grid{grid-template-columns:1fr}}
+  @media print{
+    .tabs,.btn,.sec{display:none!important}
+    body{background:#fff}
+    .card{border:0;box-shadow:none;padding:0}
+  }
 </style>
 </head>
 <body>
@@ -96,7 +101,7 @@
         <h2 style="margin:0;color:var(--m2);font-size:1.12rem;font-family:Georgia,serif">Panduan &amp; Checklist Khusus Suami</h2>
         <div style="font-size:.84rem;color:var(--mut)">Faktor suami 50% penentu persiapan promil &amp; IVF.</div>
       </div>
-      <a class="btn" style="margin-top:0" href="Panduan_Khusus_Suami_Promil_IVF.pdf" download>Download PDF (Siap Cetak)</a>
+      <button class="btn" style="margin-top:0" onclick="window.print()">Cetak / Simpan PDF</button>
     </div>
 
     <div class="pillar-grid">
