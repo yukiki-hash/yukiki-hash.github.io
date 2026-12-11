@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kalkulator Masa Subur &amp; Tracker Promil — Karya YUKA</title>
+<title>Kalkulator Masa Subur &amp; Panduan Suami — Karya YUKA</title>
 <style>
   :root{--m:#6b2336;--m2:#4b1524;--rose:#fdf3f5;--gold:#f2b866;--org:#d87245;--ink:#2e2024;--mut:#725a61;--line:#ebd3d9}
   *{box-sizing:border-box}
   body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#fffafb;color:var(--ink);line-height:1.55}
   header{background:linear-gradient(135deg,var(--m2),var(--m));color:#fff;padding:18px 16px;text-align:center}
-  header h1{margin:0;font-size:1.28rem;color:var(--gold);font-family:Georgia,serif}
-  header p{margin:4px 0 0;font-size:.86rem;color:#fceef1}
-  .tabs{display:flex;gap:8px;justify-content:center;padding:12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-  .tabs button{border:1px solid var(--line);background:var(--rose);color:var(--m);font-weight:700;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:.86rem}
+  header h1{margin:0;font-size:1.24rem;color:var(--gold);font-family:Georgia,serif}
+  header p{margin:4px 0 0;font-size:.85rem;color:#fceef1}
+  .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  .tabs button{border:1px solid var(--line);background:var(--rose);color:var(--m);font-weight:700;padding:8px 13px;border-radius:20px;cursor:pointer;font-size:.83rem}
   .tabs button.on{background:var(--m);color:#fff;border-color:var(--m)}
-  main{max-width:740px;margin:0 auto;padding:16px 14px 48px}
+  main{max-width:760px;margin:0 auto;padding:16px 14px 48px}
   .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #6b23360d}
   label.lbl{display:block;font-weight:700;font-size:.92rem;color:var(--m2);margin:10px 0 6px}
   input[type=date],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
@@ -23,22 +23,35 @@
   .res-box.hi{background:#fff6e8;border-color:var(--gold)}
   .res-box small{display:block;font-size:.78rem;color:var(--mut)}
   .res-box b{display:block;font-size:1rem;color:var(--m2);margin-top:4px}
-  .chk{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff;cursor:pointer}
-  .chk input{width:18px;height:18px;accent-color:var(--m)}
+  .chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff;cursor:pointer;font-size:.92rem}
+  .chk input{width:18px;height:18px;min-width:18px;margin-top:2px;accent-color:var(--m)}
   .chk.done span{text-decoration:line-through;color:var(--mut)}
-  .btn{display:inline-block;background:var(--m);color:#fff;font-weight:700;padding:10px 18px;border-radius:20px;border:0;cursor:pointer;margin-top:10px;font-size:.9rem}
+  .btn{display:inline-block;background:var(--m);color:#fff;font-weight:700;padding:10px 18px;border-radius:20px;border:0;cursor:pointer;margin-top:10px;font-size:.88rem;text-decoration:none}
+  .btn.sec{background:var(--rose);color:var(--m);border:1px solid var(--line)}
   .disc{font-size:.78rem;color:var(--mut);background:#faf4f5;border-radius:12px;padding:10px 12px;margin-top:12px}
-  @media(max-width:540px){.res-grid{grid-template-columns:1fr}}
+  .pillar-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+  .pillar{background:var(--rose);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .pillar h3{margin:0 0 6px;font-size:.95rem;color:var(--m2)}
+  .pillar ul{margin:0;padding-left:18px;font-size:.86rem}
+  .pillar li{margin-bottom:4px}
+  .quote-box{background:#fff6e8;border:1px solid var(--gold);border-radius:14px;padding:12px 14px;margin:12px 0}
+  .quote-box h3{margin:0 0 6px;font-size:.95rem;color:var(--m2)}
+  .quote-box ul{margin:0;padding-left:18px;font-size:.88rem}
+  .quote-box li{margin-bottom:5px}
+  .sub-h{margin:16px 0 6px;color:var(--m2);font-size:1.02rem;font-family:Georgia,serif}
+  .top-actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+  @media(max-width:580px){.res-grid,.pillar-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Kalkulator Masa Subur &amp; Tracker Promil</h1>
-  <p>Bisa langsung dipakai di HP tanpa install aplikasi &bull; Karya YUKA</p>
+  <h1>Kalkulator Masa Subur &amp; Panduan Suami</h1>
+  <p>Alat bantu praktis promil &amp; persiapan IVF di HP tanpa install aplikasi &bull; Karya YUKA</p>
 </header>
 <div class="tabs">
   <button class="on" onclick="show('calc',this)">1. Kalkulator Masa Subur</button>
   <button onclick="show('track',this)">2. Tracker &amp; Catatan Dokter</button>
+  <button onclick="show('suami',this)">3. Panduan &amp; Checklist Suami</button>
 </div>
 <main>
   <section id="calc" class="card">
@@ -76,6 +89,71 @@
     <button class="btn" onclick="saveNotes()">Simpan Catatan di HP</button>
     <span id="saved-msg" style="margin-left:10px;font-size:.85rem;color:var(--m);font-weight:700"></span>
   </section>
+
+  <section id="suami" class="card" style="display:none">
+    <div class="top-actions">
+      <div>
+        <h2 style="margin:0;color:var(--m2);font-size:1.12rem;font-family:Georgia,serif">Panduan &amp; Checklist Khusus Suami</h2>
+        <div style="font-size:.84rem;color:var(--mut)">Faktor suami 50% penentu persiapan promil &amp; IVF.</div>
+      </div>
+      <a class="btn" style="margin-top:0" href="Panduan_Khusus_Suami_Promil_IVF.pdf" download>Download PDF (Siap Cetak)</a>
+    </div>
+
+    <div class="pillar-grid">
+      <div class="pillar">
+        <h3>1. Jaga Suhu &amp; Kebiasaan</h3>
+        <ul>
+          <li>Pakai celana dalam katun yang tidak terlalu ketat.</li>
+          <li>Hindari memangku laptop langsung di paha.</li>
+          <li>Kurangi mandi air terlalu panas atau sauna.</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <h3>2. Tidur, Rokok &amp; Stres</h3>
+        <ul>
+          <li>Tidur cukup 7 sampai 8 jam per malam.</li>
+          <li>Stop atau kurangi rokok/vape secara bertahap.</li>
+          <li>Batasi kopi maksimal 1 sampai 2 cangkir sehari.</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <h3>3. Gizi &amp; Hidrasi Harian</h3>
+        <ul>
+          <li>Minum air putih minimal 2 liter per hari.</li>
+          <li>Perbanyak protein (telur, ikan, ayam) &amp; sayur-buah.</li>
+          <li>Kurangi gorengan berlebih &amp; minuman manis.</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <h3>4. Dukungan untuk Istri</h3>
+        <ul>
+          <li>Dampingi istri saat jadwal konsultasi penting.</li>
+          <li>Dengarkan tanpa menghakimi atau menyalahkan.</li>
+          <li>Jaga kekompakan saat ditanya keluarga/orang lain.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub-h">Checklist Harian Suami (Target Minimal 5/7 Hari)</h3>
+    <div id="suami-daily"></div>
+    <button class="btn sec" onclick="resetSuamiDaily()">Reset Centang Harian</button>
+
+    <h3 class="sub-h">Checklist Persiapan Sebelum ke Dokter &amp; IVF</h3>
+    <div id="suami-ivf"></div>
+
+    <div class="quote-box">
+      <h3>5 Kalimat Dukungan yang Bikin Istri Merasa Tidak Sendirian</h3>
+      <ul>
+        <li>&ldquo;Kita jalanin bareng-bareng ya, pelan-pelan.&rdquo;</li>
+        <li>&ldquo;Hari ini kamu capek banget ya? Sini aku bantu beresin yang di rumah.&rdquo;</li>
+        <li>&ldquo;Apa pun hasilnya nanti, kita tetap satu tim.&rdquo;</li>
+        <li>&ldquo;Besok jadwal ke dokter jam berapa? Aku usahain ikut nemenin.&rdquo;</li>
+        <li>&ldquo;Makasih ya sudah sabar dan kuat sampai sejauh ini.&rdquo;</li>
+      </ul>
+    </div>
+
+    <div class="disc">Catatan Penting: Panduan ini disusun sebagai edukasi gaya hidup umum untuk membantu kesiapan pasangan. Untuk suplemen, obat-obatan, atau kondisi medis tertentu, selalu ikuti arahan dokter spesialis Anda.</div>
+  </section>
 </main>
 <script>
 const sel = document.getElementById('siklus');
@@ -109,7 +187,7 @@ window.hitung = () => {
   const subur2 = addDays(base, ovuDay + 1);
   const ovu    = addDays(base, ovuDay);
   const next   = addDays(base, len);
-  document.getElementById('out-subur').textContent   = fmt(subur1) + ' – ' + fmt(subur2);
+  document.getElementById('out-subur').textContent   = fmt(subur1) + ' \u2013 ' + fmt(subur2);
   document.getElementById('out-ovulasi').textContent = fmt(ovu);
   document.getElementById('out-tespek').textContent  = fmt(next);
   document.getElementById('out-next').textContent    = fmt(next);
@@ -118,7 +196,7 @@ window.hitung = () => {
 const TASKS = [
   "Minum Asam Folat / Vitamin Promil hari ini",
   "Minum air putih minimal 2 liter",
-  "Tidur cukup 7–8 jam & kelola stres",
+  "Tidur cukup 7\u20138 jam & kelola stres",
   "Catat suhu basal / lendir serviks",
   "Siapkan pertanyaan untuk kontrol dokter / IVF"
 ];
@@ -133,6 +211,42 @@ function drawChk(){
 }
 window.tog = i => { done[i]=!done[i]; localStorage.setItem('yuka_promil_chk',JSON.stringify(done)); drawChk(); };
 
+const SUAMI_DAILY = [
+  "Tidur cukup 7\u20138 jam (kurangi layar HP sebelum jam 23.00)",
+  "Minum air putih minimal 2 liter hari ini",
+  "Makan gizi seimbang (ada protein & sayur/buah)",
+  "Bebas rokok & vape hari ini (atau patuh batas pengurangan)",
+  "Tidak memangku laptop panas & tidak pakai celana terlalu ketat",
+  "Gerak aktif / jalan kaki minimal 20 menit",
+  "Luangkan 10 menit ngobrol santai dengan istri tanpa bahas beban program"
+];
+const SUAMI_IVF = [
+  "Atur izin kerja untuk mendampingi istri di jadwal kontrol penting",
+  "Siap jalani pemeriksaan pria (cek analisa sperma bersama pasangan)",
+  "Patuhi aturan puasa ejakulasi 2\u20135 hari sebelum tes lab sesuai arahan klinik",
+  "Catat riwayat obat, suplemen, atau alergi untuk disampaikan ke dokter",
+  "Sepakati rencana anggaran & dana cadangan IVF berdua dengan kepala dingin",
+  "Pahami jadwal pengambilan sampel & jam hadir di hari tindakan"
+];
+let sDaily = {}, sIvf = {};
+try{ sDaily = JSON.parse(localStorage.getItem('yuka_suami_daily')||'{}'); }catch(e){}
+try{ sIvf   = JSON.parse(localStorage.getItem('yuka_suami_ivf')||'{}'); }catch(e){}
+function drawSuami(){
+  document.getElementById('suami-daily').innerHTML = SUAMI_DAILY.map((t,i)=>`
+    <label class="chk ${sDaily[i]?'done':''}">
+      <input type="checkbox" ${sDaily[i]?'checked':''} onchange="togSD(${i})">
+      <span>${t}</span>
+    </label>`).join('');
+  document.getElementById('suami-ivf').innerHTML = SUAMI_IVF.map((t,i)=>`
+    <label class="chk ${sIvf[i]?'done':''}">
+      <input type="checkbox" ${sIvf[i]?'checked':''} onchange="togSI(${i})">
+      <span>${t}</span>
+    </label>`).join('');
+}
+window.togSD = i => { sDaily[i]=!sDaily[i]; localStorage.setItem('yuka_suami_daily',JSON.stringify(sDaily)); drawSuami(); };
+window.togSI = i => { sIvf[i]=!sIvf[i]; localStorage.setItem('yuka_suami_ivf',JSON.stringify(sIvf)); drawSuami(); };
+window.resetSuamiDaily = () => { sDaily={}; localStorage.setItem('yuka_suami_daily','{}'); drawSuami(); };
+
 const notesEl = document.getElementById('notes');
 notesEl.value = localStorage.getItem('yuka_promil_notes') || '';
 window.saveNotes = () => {
@@ -143,13 +257,15 @@ window.saveNotes = () => {
 };
 
 window.show = (id, btn) => {
-  document.getElementById('calc').style.display = id==='calc'?'block':'none';
-  document.getElementById('track').style.display = id==='track'?'block':'none';
+  ['calc','track','suami'].forEach(s => {
+    document.getElementById(s).style.display = id===s?'block':'none';
+  });
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));
   btn.classList.add('on');
 };
 hitung();
 drawChk();
+drawSuami();
 </script>
 </body>
 </html>
